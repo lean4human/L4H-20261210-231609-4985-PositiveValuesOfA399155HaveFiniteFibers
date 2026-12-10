@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At a prime the first subtraction reaches zero. The zero base value gives zero further steps, and one cannot be reached from an allowed index.",
+      "clause": "smallest-walk",
+      "conclusion": "The recursive step count implements the exact smallest-factor walk described in the entry description.",
+      "definitions": "Nat.minFac is the least prime divisor for each integer at least two. The recurrence subtracts it and adds exactly one step.",
+      "dependencies": "The recursion uses Mathlib Nat.minFac and strictly decreasing natural subtraction with Nat.minFac_pos. No sequence formula is assumed.",
+      "hypotheses": "For an input at least two the least prime divisor is positive, divides the input and is no larger than it.",
+      "nonvacuity": "The entry example at six gives the path through four and two to zero, so the smallest-factor count is three.",
+      "quantifiers": "The walk count applies to every natural starting index at least two, with the factor chosen again at every recursive call.",
+      "scope_and_credit": "The walk is the first count of Jaylen Dilkhush’s OEIS A399155 entry, also cross-referenced there to A175126.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A prime goes directly to zero. Any positive remainder is a multiple of the subtracted prime, so it is at least two.",
+      "clause": "largest-walk",
+      "conclusion": "Each recursive call subtracts this greatest prime factor and adds one to the remaining count, as required by the entry.",
+      "definitions": "The supremum of the finite set of natural prime factors under the identity map is its greatest member when the set is nonempty.",
+      "dependencies": "The target defines the factor using primeFactors.sup id, and the decreasing proof uses the nonempty prime-factor set and primality.",
+      "hypotheses": "For an input at least two, the prime-factor set is nonempty and the greatest member is a positive prime divisor.",
+      "nonvacuity": "The entry example at six goes through three to zero, which uses exactly two largest-factor subtraction steps.",
+      "quantifiers": "The count is defined for every natural starting index at least two, and the factor is recomputed for each current value.",
+      "scope_and_credit": "The second count belongs to the A399155 definition and is cross-referenced to A309892 in the original OEIS entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the two counts agree the signed difference is zero, and negative values would remain negative rather than be truncated.",
+      "clause": "signed-difference",
+      "conclusion": "The equality condition in the target is exactly the smallest-factor count minus the largest-factor count equal to the chosen value.",
+      "definitions": "The target converts both natural step counts to integers before subtracting, with smallest-factor count first.",
+      "dependencies": "Only the two recursive step counts and integer coercions are needed to define the sequence value in the target.",
+      "hypotheses": "Neither the separate nonnegativity conjecture nor any explicit lower bound is used as a hypothesis for this difference.",
+      "nonvacuity": "At six the example has smallest count three and largest count two, yielding the positive difference one.",
+      "quantifiers": "The difference is taken at each natural starting index at least two, with no further restriction on the index.",
+      "scope_and_credit": "The sign and order of subtraction come directly from the A399155 entry description and its cross-reference formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero and negative values are outside the quantified hypothesis. All primes give zero and do not belong to a positive fiber.",
+      "clause": "positive-value-fibers",
+      "conclusion": "The Lean proposition asserts finite fibers for every positive value, which is the affirmative answer to the empirical observation.",
+      "definitions": "The set comprehension consists exactly of indices whose integer difference equals v, and Set.Finite states its finiteness.",
+      "dependencies": "Set.Finite gives the unbounded-domain assertion. The proposition depends on neither the empirical sample limit nor a proof of nonnegativity.",
+      "hypotheses": "The sole value hypothesis is strict positivity, and membership additionally imposes the original sequence starting index of two.",
+      "nonvacuity": "The natural index six attains value one in the OEIS example, and ten attains value three, so positive fibers need not be empty.",
+      "quantifiers": "For every integer value v satisfying strict positivity, the collection of all natural indices at least two attaining that value is considered.",
+      "scope_and_credit": "The fourth COMMENTS item of A399155 first states the positive-value observation. The later Trureturing result proves exactly this assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The auxiliary base case at one has no mathematical effect on admissible walks because a positive remainder divisible by a prime cannot equal one.",
+      "clause": "domain-and-termination",
+      "conclusion": "Each subtraction strictly decreases the state and preserves divisibility by the chosen prime, so any nonzero remainder is again at least two. Termination is at zero.",
+      "definitions": "The target extends each step count to all naturals by returning zero below two, then uses the two factor recurrences above that boundary.",
+      "dependencies": "The local termination proofs justify decrease through Nat.sub_lt and positive factors. The admissible-state invariant follows from prime divisibility.",
+      "hypotheses": "The original OFFSET starts at two. At any valid positive state the chosen prime divides the state and is at least two.",
+      "nonvacuity": "The admissible domain contains two, primes and composites such as six, and the entry examples exhibit actual terminating walks.",
+      "quantifiers": "All admitted starting indices are natural numbers at least two, and the walks recursively process every subsequent current value until termination.",
+      "scope_and_credit": "These domain and boundary conventions unpack the OEIS entry description and OFFSET, preserving the original observation without imposing a new premise.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1c74301d35e594784e1e38151be573688874b663b621f52999962a76f87e67f9",
+  "repository": "lean4human/L4H-20261210-231609-4985-PositiveValuesOfA399155HaveFiniteFibers",
+  "reviewer_operation": "site-review-Mbk_B2K0XXrZrmYD9eJEPjV03Xn0rsy6-y-yyKgewVs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original A399155 entry defines the difference of the two subtraction counts, starts at index two, and states in its fourth comment that each positive value appears to be attained only finitely often. The frozen original statement and assumptions preserve each component. The target defines the two walks with their exact factor choices and integer subtraction, quantifies over all positive integer values and all natural indices at least two, and requires the resulting sets to be finite. The base case below two is equivalent on reachable states. The third comment concerns the separate nonnegativity conjecture, and the zero-value characterization and odd-prime formula have distinct scopes. The fixed Trureturing Blueprint Definition 1.4 and Theorem 1.5 and Lean claim and result cover this complete positive-fiber assertion.",
+  "source_digest": "0ee024c82a44e61500329dc6f6fbead164c31c11abd3a2e69bc20ad35c6f2858",
+  "target_id": "proposition"
+}
