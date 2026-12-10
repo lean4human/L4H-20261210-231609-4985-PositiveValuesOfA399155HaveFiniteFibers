@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-231609-4985-PositiveValuesOfA399155HaveFiniteFibers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 2$, let $f(n)$ be the number of steps needed to reach $0$ when each step subtracts the smallest prime factor of the current integer. Let $g(n)$ be the corresponding count when each step subtracts the largest prime factor of the current integer. Set $a(n)=f(n)-g(n)$.\n\nFor every positive integer $v$, is the set $\\{n\\in\\mathbb N\\mid n\\ge 2,\\ a(n)=v\\}$ finite?",
+          "title": "Finite Occurrences of Each Positive Value in OEIS A399155",
+          "value": "The question asks whether fixing a positive difference between the two walk lengths restricts the starting integer to a finite set."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 2$，从 $n$ 开始，每一步减去当前整数的最小素因子，记到达 $0$ 所需的步数为 $f(n)$。若每一步改为减去当前整数的最大素因子，记到达 $0$ 所需的步数为 $g(n)$。令 $a(n)=f(n)-g(n)$。\n\n对每个正整数 $v$，集合 $\\{n\\in\\mathbb N\\mid n\\ge 2,\\ a(n)=v\\}$ 是否有限？",
+          "title": "OEIS A399155 的每个正值是否只出现有限次？",
+          "value": "本题询问当两种过程的步数差固定为一个正整数时，能否将起始整数限制在一个有限集合内。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jaylen Dilkhush"
+        ],
+        "locator": "A399155, COMMENTS, fourth entry, first sentence. See the entry description and OFFSET for the sequence.",
+        "path": "README.md",
+        "prior_credit": "Jaylen Dilkhush’s entry records the finite-occurrence claim as an empirical observation. OEIS A175126 and A309892 provide the two subtraction counts on the stated domain. Trureturing proves the finite-occurrence claim in its fixed Lean result.",
+        "revision": "d4073df86a58f31268996617f7435d8e085244f5",
+        "sha256": "0ee024c82a44e61500329dc6f6fbead164c31c11abd3a2e69bc20ad35c6f2858"
+      },
+      "state": "preparing",
+      "target_digest": "fcadd4b04fadf69bf3864937f533864377c6a1f3275c10459ad61fa60b7f7511"
+    }
+  }
 }
