@@ -24,6 +24,30 @@
           "value": "本题询问当两种过程的步数差固定为一个正整数时，能否将起始整数限制在一个有限集合内。"
         }
       },
+      "review": {
+        "boundary_cases": "At a prime both walks reach zero in one step. The base case below two is harmless since any positive remainder of an admissible subtraction is divisible by a prime and hence cannot be one.",
+        "correspondence": {
+          "conclusion": "For each strictly positive integer value, the set of admissible indices giving that value is finite, with no uniform cardinality bound required.",
+          "correspondence": "The two recursive functions match the source definitions, the integer casts match the signed difference, and the universal implication and finite set match the positive-value observation.",
+          "definitions": "Smallest and largest prime factors are chosen from the current natural value at each step, and the difference is smallest walk length minus largest walk length as an integer.",
+          "hypotheses": "The index belongs to the natural numbers from two onward. Each quantified sequence value is an integer and is strictly positive. There is no sign assumption on the entire sequence.",
+          "reviewer": "site-review-Mbk_B2K0XXrZrmYD9eJEPjV03Xn0rsy6-y-yyKgewVs",
+          "scope": "The fourth COMMENTS observation is a separate assertion from the zero-value characterization, the odd-prime formula and the nonnegativity conjecture. The later Trureturing result is credited as the proof of this exact assertion.",
+          "source_statement": "OEIS A399155, COMMENTS fourth entry first sentence: Empirical observation: each positive value appears to be attained only finitely often. The entry description and OFFSET 2,9 specify the sequence and its domain."
+        },
+        "dependencies": "Only Mathlib prime factors, natural-number recursion and integer coercions, and finite sets are used in the target. Published count formulas, empirical tables, and the later proof are evidence rather than additional assumptions.",
+        "domains": "Natural starting indices at least two and integer sequence values with strict positivity. Recursive calls remain natural-valued and the step counts are natural numbers.",
+        "evidence": {
+          "audit_sha256": "70ebae7124eccf322fe242b9fd0777afd735f0ddaa92d12b2d0c9176d756fbbf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1c74301d35e594784e1e38151be573688874b663b621f52999962a76f87e67f9"
+        },
+        "nonvacuity": "There are admissible positive values: the original example at six has difference one, and the example at ten has difference three. The target quantifies over every positive integer, including values with empty fibers.",
+        "preparer": "site-publication-d4073df86a58f31268996617f7435d8e085244f5",
+        "reviewer": "site-review-Mbk_B2K0XXrZrmYD9eJEPjV03Xn0rsy6-y-yyKgewVs",
+        "source_sha256": "0ee024c82a44e61500329dc6f6fbead164c31c11abd3a2e69bc20ad35c6f2858",
+        "target_digest": "fcadd4b04fadf69bf3864937f533864377c6a1f3275c10459ad61fa60b7f7511"
+      },
       "source": {
         "authors": [
           "Jaylen Dilkhush"
@@ -34,7 +58,7 @@
         "revision": "d4073df86a58f31268996617f7435d8e085244f5",
         "sha256": "0ee024c82a44e61500329dc6f6fbead164c31c11abd3a2e69bc20ad35c6f2858"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fcadd4b04fadf69bf3864937f533864377c6a1f3275c10459ad61fa60b7f7511"
     }
   }
