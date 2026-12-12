@@ -31,11 +31,11 @@
         "locator": "A399155, COMMENTS, fourth entry, first sentence. See the entry description and OFFSET for the sequence.",
         "path": "README.md",
         "prior_credit": "Jaylen Dilkhush’s entry records the finite-occurrence claim as an empirical observation. OEIS A175126 and A309892 provide the two subtraction counts on the stated domain. Trureturing proves the finite-occurrence claim in its fixed Lean result.",
-        "revision": "d4073df86a58f31268996617f7435d8e085244f5",
-        "sha256": "0ee024c82a44e61500329dc6f6fbead164c31c11abd3a2e69bc20ad35c6f2858"
+        "revision": "f5ff07a42a1560d4c12f37fa2429394b767080e8",
+        "sha256": "170644b4c8b3a99acf33d09b99fbd3a843d43f965c0da7d84aa9e7820ae3776d"
       },
       "state": "preparing",
-      "target_digest": "fcadd4b04fadf69bf3864937f533864377c6a1f3275c10459ad61fa60b7f7511"
+      "target_digest": "c5d7dc77e0bb636830a8439ceef8441c49a82fb06f191e79ed2e168ce6a09224"
     }
   }
 }
