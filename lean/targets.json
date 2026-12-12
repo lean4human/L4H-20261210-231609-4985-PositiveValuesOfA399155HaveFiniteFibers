@@ -24,6 +24,30 @@
           "value": "本题询问当两种过程的步数差固定为一个正整数时，能否将起始整数限制在一个有限集合内。"
         }
       },
+      "review": {
+        "boundary_cases": "At a prime the two walks each take one step to zero. Positive remainders are multiples of primes and so cannot be one. The zero fiber and other nonpositive values are outside the premise.",
+        "correspondence": {
+          "conclusion": "For each such value the set of admissible indices with that value is finite. The observation does not specify a cardinality formula or a uniform bound.",
+          "correspondence": "The recursive steps implement the two choices of prime factor. Integer casts preserve the signed subtraction, and the quantified implication with set finiteness matches the observation.",
+          "definitions": "Each walk selects its prime factor from the current value. The sequence value is the smallest-factor count minus the largest-factor count, taken in the integers.",
+          "hypotheses": "The starting index is a natural number at least two and the quantified value is a strictly positive integer. The source asks about an arbitrary fixed positive value.",
+          "reviewer": "site-review-4uoHAnfvVw8LSOxpWbR0Zc5Dulp_sQXp7Xzlu_QXYs0",
+          "scope": "The finite-fiber observation belongs to the fourth comment. The first and second comments give a zero-value characterization and a formula on twice an odd prime. The third comment is the nonnegativity conjecture. The fixed Trureturing theorem resolves the fourth comment's observation.",
+          "source_statement": "The fourth comment in the OEIS entry states the empirical observation that every positive value is attained only finitely often. The entry description and the offset determine the sequence and the starting index."
+        },
+        "dependencies": "The formal target uses Mathlib for natural prime divisors, recursion, integer casts and set finiteness. The OEIS formulas provide source context and the fixed Blueprint theorem gives the later proof.",
+        "domains": "Starting indices are natural numbers from two onward, and the quantified sequence values range over the integers. Both step counts are natural numbers before casting.",
+        "evidence": {
+          "audit_sha256": "f9fda7d8f6be4adc08e94b5c7d1bb2ba9ac3ae2a6f88329cfd96be40994c85cb",
+          "owner_pull_request": 2,
+          "proposal_sha256": "9badd958b329324754dcacac0022ca0bdc7b3e170aeddedb9ba5229be76edbf7"
+        },
+        "nonvacuity": "The original example at six has difference one. The statement also permits a positive value to have an empty set of indices.",
+        "preparer": "site-publication-f5ff07a42a1560d4c12f37fa2429394b767080e8",
+        "reviewer": "site-review-4uoHAnfvVw8LSOxpWbR0Zc5Dulp_sQXp7Xzlu_QXYs0",
+        "source_sha256": "170644b4c8b3a99acf33d09b99fbd3a843d43f965c0da7d84aa9e7820ae3776d",
+        "target_digest": "c5d7dc77e0bb636830a8439ceef8441c49a82fb06f191e79ed2e168ce6a09224"
+      },
       "source": {
         "authors": [
           "Jaylen Dilkhush"
@@ -34,7 +58,7 @@
         "revision": "f5ff07a42a1560d4c12f37fa2429394b767080e8",
         "sha256": "170644b4c8b3a99acf33d09b99fbd3a843d43f965c0da7d84aa9e7820ae3776d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c5d7dc77e0bb636830a8439ceef8441c49a82fb06f191e79ed2e168ce6a09224"
     }
   }
