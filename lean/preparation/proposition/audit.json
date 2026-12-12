@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At a prime the sole subtraction reaches zero. Each later positive remainder is divisible by the chosen prime, so the base extension at one is unreachable from an admissible start.",
+      "clause": "smallest-walk",
+      "conclusion": "The recurrence counts exactly the steps of the source's smallest-prime-factor walk because each subtraction contributes one and reaching zero contributes no further steps.",
+      "definitions": "At every current value of at least two, the least prime divisor is the Mathlib minimum-factor function. The recursion subtracts that divisor and adds one step.",
+      "dependencies": "The target uses Mathlib's minimum prime factor and its positivity, together with strict descent of natural subtraction, to define this count.",
+      "hypotheses": "Each current value in the recursive branch is at least two, so its least prime divisor exists and is positive.",
+      "nonvacuity": "The OEIS example beginning at six visits four, then two, then zero, giving three counted smallest-factor steps.",
+      "quantifiers": "The smallest-factor count is determined for every admissible natural starting value by recursion on the current value.",
+      "scope_and_credit": "The sequence description in Jaylen Dilkhush's OEIS entry defines this walk. The formula section identifies the same count through the cross-reference to A175126.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an admissible input any positive remainder is a multiple of the chosen prime and is at least two. Zero stops the walk and one is unreachable.",
+      "clause": "largest-walk",
+      "conclusion": "Each subtraction of the greatest prime factor adds one step, so the recursion computes the largest-factor step count from the OEIS description.",
+      "definitions": "The supremum of the finite prime-divisor set under the identity map is its greatest element at every current value of at least two.",
+      "dependencies": "The descent obligation uses nonemptiness of the Mathlib prime-divisor set, primality of a member, the supremum inequality and strict natural subtraction.",
+      "hypotheses": "The factor set is nonempty above one. The replacement uses a prime member to obtain a positive lower bound for the supremum and justify strict recursive descent.",
+      "nonvacuity": "The OEIS example beginning at six visits three, then zero, giving two counted largest-factor steps.",
+      "quantifiers": "The largest-factor count is defined for each natural starting value at least two, with the next factor chosen from the new current value.",
+      "scope_and_credit": "The OEIS description defines the walk and cites A309892 for its count on the stated domain. The replacement supplies the same recursion with a revised termination argument.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal counts give zero, as at a prime index, and this value lies outside the quantified range of the fiber assertion.",
+      "clause": "signed-difference",
+      "conclusion": "The computed integer equals the sequence value specified in the OEIS description, with the same subtraction direction.",
+      "definitions": "The first cast is from the smallest-factor count and the second from the largest-factor count. The target subtracts the second integer from the first.",
+      "dependencies": "This clause uses only the two recursive counts and the ordinary cast and subtraction operations for integers.",
+      "hypotheses": "Both counts are defined on every admissible index. The finiteness assertion considers strictly positive differences.",
+      "nonvacuity": "The two walk lengths at six are three and two respectively, so their signed difference gives the source's positive example.",
+      "quantifiers": "The signed difference is formed at each natural sequence index starting at two and is compared with a quantified integer value.",
+      "scope_and_credit": "The entry description supplies the subtraction direction. The cross-reference formula is credited to Antti Karttunen in the OEIS formula section.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero fiber lies outside the scope. If a positive value never occurs, its empty fiber is finite under the same assertion.",
+      "clause": "positive-value-fibers",
+      "conclusion": "The target requires each specified set of indices to be finite. Its positive direction expresses the finite-occurrence observation directly.",
+      "definitions": "A fiber consists of the admissible indices whose signed difference equals the fixed positive integer under consideration.",
+      "dependencies": "The target relies on Mathlib set finiteness and the two recursive counts. The fixed Trureturing result proves the corresponding assertion separately.",
+      "hypotheses": "The explicit value hypothesis is strict positivity. The index bound is set membership data and the whole sequence is allowed without an additional sign premise.",
+      "nonvacuity": "The OEIS example at six shows that a positive value is genuinely attained, and the quantifier also includes positive values whose fibers may be empty.",
+      "quantifiers": "The target universally quantifies over all integer values, applies a strict positivity premise, and uses every natural index at least two to form each fiber.",
+      "scope_and_credit": "The first sentence of the fourth OEIS comment is the original observation. The third comment asks the independently registered question of nonnegativity at every index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formal base rule supplies a value for the two smaller natural arguments. For walks starting at two or above the only reachable base argument is zero.",
+      "clause": "domain-and-termination",
+      "conclusion": "Strict descent forces the walks to stop. The divisibility of every positive remainder excludes one, so the base test below two implements termination at zero.",
+      "definitions": "The two recursions subtract a fresh prime divisor of the current natural number, using the minimum for one walk and the maximum for the other.",
+      "dependencies": "Mathlib supplies the prime-divisor operations and natural arithmetic used for termination. The source examples and cross-referenced formulas supply context.",
+      "hypotheses": "For a current value of at least two, the selected prime is a positive divisor and at most the current value. Subtraction leaves a nonnegative multiple of it.",
+      "nonvacuity": "At starting value two both walks take one step to zero. Starting at six exhibits different lengths and satisfies the explicit starting domain.",
+      "quantifiers": "The original offset indexes natural numbers from two. Both counts are totalized on natural numbers and the outer claim quantifies over every strictly positive integer value.",
+      "scope_and_credit": "The domain and stopping condition belong to the OEIS definition. The later Trureturing proof covers all eligible starting indices and uses the same conventions on them.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9badd958b329324754dcacac0022ca0bdc7b3e170aeddedb9ba5229be76edbf7",
+  "repository": "lean4human/L4H-20261210-231609-4985-PositiveValuesOfA399155HaveFiniteFibers",
+  "reviewer_operation": "site-review-4uoHAnfvVw8LSOxpWbR0Zc5Dulp_sQXp7Xzlu_QXYs0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS description defines the two walks, their stopping value and their signed difference. The offset fixes the first natural index at two. The first sentence of the fourth comment quantifies over each positive value and claims finite occurrence. Both languages preserve that scope. The Lean proposition implements the two recursive counts, casts them before subtraction and requires finiteness of the fiber of every strictly positive integer. Each selected prime divides the positive remainder if one exists, so the recursion cannot reach one from an admissible start. The revised largest-factor descent proof establishes positivity of the same supremum from a prime member. The zero-value characterization, the formula at twice an odd prime, and the nonnegativity conjecture have separate scope in the first three comments. The OEIS observation supplies the original target and the fixed Trureturing result proves that entire target.",
+  "source_digest": "170644b4c8b3a99acf33d09b99fbd3a843d43f965c0da7d84aa9e7820ae3776d",
+  "target_id": "proposition"
+}

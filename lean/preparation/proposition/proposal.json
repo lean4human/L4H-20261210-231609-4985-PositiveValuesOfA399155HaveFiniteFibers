@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 2$, let $f(n)$ be the number of steps needed to reach $0$ when each step subtracts the smallest prime factor of the current integer.",
+      "id": "smallest-walk",
+      "lean_fragment": "stepsSmallest (n : ℕ) : ℕ :=\n    if h : n < 2 then 0 else stepsSmallest (n - n.minFac) + 1\n  termination_by n\n  decreasing_by\n    exact Nat.sub_lt (by omega) (Nat.minFac_pos n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $g(n)$ be the corresponding count when each step subtracts the largest prime factor of the current integer.",
+      "id": "largest-walk",
+      "lean_fragment": "GreatestPrimeFactor (n : ℕ) : ℕ := n.primeFactors.sup id\n\n  stepsSmallest (n : ℕ) : ℕ :=\n    if h : n < 2 then 0 else stepsSmallest (n - n.minFac) + 1\n  termination_by n\n  decreasing_by\n    exact Nat.sub_lt (by omega) (Nat.minFac_pos n)\n\n  stepsLargest (n : ℕ) : ℕ :=\n    if h : n < 2 then 0 else stepsLargest (n - GreatestPrimeFactor n) + 1\n  termination_by n\n  decreasing_by\n    have hn : 1 < n := by omega\n    obtain ⟨p, hp⟩ := Nat.nonempty_primeFactors.mpr hn\n    have hpos : 0 < n.primeFactors.sup id :=\n      lt_of_lt_of_le (Nat.prime_of_mem_primeFactors hp).pos (Finset.le_sup (f := id) hp)\n    exact Nat.sub_lt (by omega) hpos",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $g(n)$ be the corresponding count when each step subtracts the largest prime factor of the current integer. Set $a(n)=f(n)-g(n)$.",
+      "id": "signed-difference",
+      "lean_fragment": "((stepsSmallest n : ℤ) - (stepsLargest n : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $v$, is the set $\\{n\\in\\mathbb N\\mid n\\ge 2,\\ a(n)=v\\}$ finite?",
+      "id": "positive-value-fibers",
+      "lean_fragment": "∀ v : ℤ, 0 < v →\n    {n : ℕ | 2 ≤ n ∧ ((stepsSmallest n : ℤ) - (stepsLargest n : ℤ)) = v}.Finite",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The starting index is a natural number $n\\ge 2$. Each step recomputes the chosen prime factor. The new integer is strictly smaller and is a nonnegative multiple of that factor. Each walk therefore reaches $0$. The difference is taken in $\\mathbb Z$.",
+      "id": "domain-and-termination",
+      "lean_fragment": "∀ v : ℤ, 0 < v →\n    {n : ℕ | 2 ≤ n ∧ ((stepsSmallest n : ℤ) - (stepsLargest n : ℤ)) = v}.Finite\nwhere\n  GreatestPrimeFactor (n : ℕ) : ℕ := n.primeFactors.sup id\n\n  stepsSmallest (n : ℕ) : ℕ :=\n    if h : n < 2 then 0 else stepsSmallest (n - n.minFac) + 1\n  termination_by n\n  decreasing_by\n    exact Nat.sub_lt (by omega) (Nat.minFac_pos n)\n\n  stepsLargest (n : ℕ) : ℕ :=\n    if h : n < 2 then 0 else stepsLargest (n - GreatestPrimeFactor n) + 1\n  termination_by n\n  decreasing_by\n    have hn : 1 < n := by omega\n    obtain ⟨p, hp⟩ := Nat.nonempty_primeFactors.mpr hn\n    have hpos : 0 < n.primeFactors.sup id :=\n      lt_of_lt_of_le (Nat.prime_of_mem_primeFactors hp).pos (Finset.le_sup (f := id) hp)\n    exact Nat.sub_lt (by omega) hpos",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f5ff07a42a1560d4c12f37fa2429394b767080e8",
+  "reading": {
+    "en": {
+      "contribution": "The formal target defines both walks on natural numbers, subtracts the largest-factor count from the smallest-factor count in the integers, and asserts finiteness for every positive value of that difference. It makes the starting index and stopping rule explicit.",
+      "credit": "Jaylen Dilkhush authored the OEIS entry that records the empirical observation in its fourth comment. Antti Karttunen is credited for the formula identifying the two OEIS count sequences. Trureturing gives the complete proof in the fifth item of the first Blueprint section, following the fourth definition in that section.",
+      "motivation": "The empirical observation raises the question whether fixing any strictly positive excess of the smallest-factor walk length over the largest-factor walk length leaves only finitely many starting integers.",
+      "statement": "For each integer $n\\ge 2$, let $f(n)$ be the number of steps needed to reach $0$ when each step subtracts the smallest prime factor of the current integer. Let $g(n)$ be the corresponding count when each step subtracts the largest prime factor of the current integer. Set $a(n)=f(n)-g(n)$.\n\nFor every positive integer $v$, is the set $\\{n\\in\\mathbb N\\mid n\\ge 2,\\ a(n)=v\\}$ finite?",
+      "title": "Finite Occurrences of Each Positive Value in OEIS A399155"
+    },
+    "zh": {
+      "contribution": "形式化目标在自然数上递归定义两种减法过程，在整数中用最小素因子过程的步数减去最大素因子过程的步数，并断言每个正差值对应的下标集合有限。目标同时明确起始下标和终止规则。",
+      "credit": "Jaylen Dilkhush 署名的在线百科条目在第四条评论中记载了这项经验观察。条目将联系两条步数数列的公式归于 Antti Karttunen。Trureturing 在蓝图第一节第四项定义之后的第五项定理给出完整证明。",
+      "motivation": "原条目的经验观察提出这样一个问题。把最小素因子减法步数比最大素因子减法步数多出的量固定为任意一个正整数后，能产生这一差值的起始整数是否只有有限多个？",
+      "statement": "对每个整数 $n\\ge 2$，从 $n$ 开始，每一步减去当前整数的最小素因子，记到达 $0$ 所需的步数为 $f(n)$。若每一步改为减去当前整数的最大素因子，记到达 $0$ 所需的步数为 $g(n)$。令 $a(n)=f(n)-g(n)$。\n\n对每个正整数 $v$，集合 $\\{n\\in\\mathbb N\\mid n\\ge 2,\\ a(n)=v\\}$ 是否有限？",
+      "title": "OEIS A399155 的每个正值是否只出现有限次？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-231609-4985-PositiveValuesOfA399155HaveFiniteFibers",
+  "review_scope": {
+    "boundary_cases": "At a prime the two walks each take one step to zero. Positive remainders are multiples of primes and so cannot be one. The zero fiber and other nonpositive values are outside the premise.",
+    "correspondence": {
+      "conclusion": "For each such value the set of admissible indices with that value is finite. The observation does not specify a cardinality formula or a uniform bound.",
+      "correspondence": "The recursive steps implement the two choices of prime factor. Integer casts preserve the signed subtraction, and the quantified implication with set finiteness matches the observation.",
+      "definitions": "Each walk selects its prime factor from the current value. The sequence value is the smallest-factor count minus the largest-factor count, taken in the integers.",
+      "hypotheses": "The starting index is a natural number at least two and the quantified value is a strictly positive integer. The source asks about an arbitrary fixed positive value.",
+      "reviewer": "site-review-4uoHAnfvVw8LSOxpWbR0Zc5Dulp_sQXp7Xzlu_QXYs0",
+      "scope": "The finite-fiber observation belongs to the fourth comment. The first and second comments give a zero-value characterization and a formula on twice an odd prime. The third comment is the nonnegativity conjecture. The fixed Trureturing theorem resolves the fourth comment's observation.",
+      "source_statement": "The fourth comment in the OEIS entry states the empirical observation that every positive value is attained only finitely often. The entry description and the offset determine the sequence and the starting index."
+    },
+    "dependencies": "The formal target uses Mathlib for natural prime divisors, recursion, integer casts and set finiteness. The OEIS formulas provide source context and the fixed Blueprint theorem gives the later proof.",
+    "domains": "Starting indices are natural numbers from two onward, and the quantified sequence values range over the integers. Both step counts are natural numbers before casting.",
+    "nonvacuity": "The original example at six has difference one. The statement also permits a positive value to have an empty set of indices.",
+    "preparer": "site-publication-f5ff07a42a1560d4c12f37fa2429394b767080e8",
+    "reviewer": "site-review-4uoHAnfvVw8LSOxpWbR0Zc5Dulp_sQXp7Xzlu_QXYs0",
+    "source_sha256": "170644b4c8b3a99acf33d09b99fbd3a843d43f965c0da7d84aa9e7820ae3776d",
+    "target_digest": "c5d7dc77e0bb636830a8439ceef8441c49a82fb06f191e79ed2e168ce6a09224"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jaylen Dilkhush"
+    ],
+    "locator": "A399155, COMMENTS, fourth entry, first sentence. See the entry description and OFFSET for the sequence.",
+    "path": "README.md",
+    "prior_credit": "Jaylen Dilkhush’s entry records the finite-occurrence claim as an empirical observation. OEIS A175126 and A309892 provide the two subtraction counts on the stated domain. Trureturing proves the finite-occurrence claim in its fixed Lean result.",
+    "revision": "f5ff07a42a1560d4c12f37fa2429394b767080e8",
+    "sha256": "170644b4c8b3a99acf33d09b99fbd3a843d43f965c0da7d84aa9e7820ae3776d"
+  },
+  "source_digest": "170644b4c8b3a99acf33d09b99fbd3a843d43f965c0da7d84aa9e7820ae3776d",
+  "sources": {
+    "README.md": {
+      "sha256": "170644b4c8b3a99acf33d09b99fbd3a843d43f965c0da7d84aa9e7820ae3776d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ v : ℤ, 0 < v →\n    {n : ℕ | 2 ≤ n ∧ ((stepsSmallest n : ℤ) - (stepsLargest n : ℤ)) = v}.Finite\nwhere\n  GreatestPrimeFactor (n : ℕ) : ℕ := n.primeFactors.sup id\n\n  stepsSmallest (n : ℕ) : ℕ :=\n    if h : n < 2 then 0 else stepsSmallest (n - n.minFac) + 1\n  termination_by n\n  decreasing_by\n    exact Nat.sub_lt (by omega) (Nat.minFac_pos n)\n\n  stepsLargest (n : ℕ) : ℕ :=\n    if h : n < 2 then 0 else stepsLargest (n - GreatestPrimeFactor n) + 1\n  termination_by n\n  decreasing_by\n    have hn : 1 < n := by omega\n    obtain ⟨p, hp⟩ := Nat.nonempty_primeFactors.mpr hn\n    have hpos : 0 < n.primeFactors.sup id :=\n      lt_of_lt_of_le (Nat.prime_of_mem_primeFactors hp).pos (Finset.le_sup (f := id) hp)\n    exact Nat.sub_lt (by omega) hpos\n",
+    "state": "preparing",
+    "target_digest": "c5d7dc77e0bb636830a8439ceef8441c49a82fb06f191e79ed2e168ce6a09224"
+  },
+  "target_id": "proposition"
+}
